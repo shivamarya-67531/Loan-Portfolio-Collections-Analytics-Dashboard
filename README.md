@@ -1,26 +1,39 @@
 # 🏦 Loan Portfolio & Collections Analytics Dashboard
 
+An end-to-end data analytics project focused on analyzing loan portfolio performance, customer repayment behaviour, overdue instalments, credit risk, and collections team performance using **Microsoft Excel, SQL, Python, and Power BI**.
+
+The project transforms raw loan and repayment data into meaningful business insights to support data-driven decision-making in financial services.
+
+---
+
 ## 📌 Project Overview
 
-The **Loan Portfolio & Collections Analytics Dashboard** is a data analytics project designed to analyze loan portfolio characteristics, customer profiles, repayment behavior, overdue instalments, and collections team performance.
+The **Loan Portfolio & Collections Analytics Dashboard** aims to understand how a lending organization can monitor its loan portfolio, track repayment performance, identify overdue accounts, and evaluate collection efficiency.
 
-The project uses a **synthetic dataset of 1,500 instalment records representing 300 unique loans** to demonstrate how data analytics can help financial institutions monitor repayment trends, identify overdue accounts, and evaluate collections performance.
+The project uses a synthetic financial dataset containing **1,500 instalment-level records across 300 unique loans**, with five instalment records per loan.
 
-The goal is to transform raw loan and repayment data into meaningful insights through data cleaning, exploratory data analysis, SQL queries, and interactive Power BI dashboards.
+The analysis follows an end-to-end analytics workflow:
 
-> **Note:** This project uses synthetic data created for educational and portfolio purposes. It does not contain actual customer or financial institution records.
+- Data understanding, cleaning, and validation using Excel.
+- Exploratory Data Analysis (EDA) using Python.
+- Business analysis and data querying using SQL.
+- KPI development and interactive dashboard creation using Power BI.
+
+The overall project idea, business problem, and analytical approach are my own. I also used AI as a supporting tool to explore suitable business KPIs, chart selections, and dashboard layout/design ideas. The project direction, data analysis, implementation, and learning process are driven by my own work.
+
+> **Dataset Disclaimer:** This project uses synthetic data created for educational and portfolio purposes. It does not contain real customer information or actual financial institution records.
 
 ---
 
 ## 🎯 Project Objectives
 
-- Analyze the overall loan portfolio and customer distribution.
-- Understand loan distribution across products, cities, and employment types.
-- Monitor instalment repayment status and overdue payments.
-- Analyze Days Past Due (DPD) and delinquency patterns.
-- Evaluate recorded collections across teams and payment channels.
-- Explore relationships between income, credit scores, loan amounts, and repayment behavior.
-- Build interactive dashboards to support data-driven decision-making.
+1. Analyze the overall loan portfolio and customer distribution.
+2. Understand loan distribution across loan products, cities, and employment types.
+3. Monitor instalment repayment behaviour and collection efficiency.
+4. Identify overdue instalments and analyze Days Past Due (DPD) patterns.
+5. Evaluate collections team performance.
+6. Analyze relationships between customer income, credit scores, loan amounts, and repayment behaviour.
+7. Develop interactive Power BI dashboards to communicate business insights.
 
 ---
 
@@ -28,184 +41,161 @@ The goal is to transform raw loan and repayment data into meaningful insights th
 
 | Tool | Purpose |
 |---|---|
-| **Microsoft Excel** | Initial data inspection, validation, and data cleaning |
-| **SQL / MySQL** | Data querying, aggregation, filtering, and business analysis |
-| **Python** | Exploratory data analysis, data quality checks, and visualization |
-| **Pandas** | Data manipulation and analysis |
-| **NumPy** | Numerical operations |
-| **Matplotlib & Seaborn** | Exploratory data visualizations |
-| **Power BI** | Interactive dashboards, KPIs, and business reporting |
-| **GitHub** | Project documentation and version control |
-
-*The tools listed describe the intended project workflow; update this section to reflect the tools you have actually used.*
+| Microsoft Excel | Data inspection, cleaning, validation, and initial analysis |
+| SQL / MySQL | Data querying, aggregation, filtering, and business analysis |
+| Python | Exploratory Data Analysis and data quality checks |
+| Pandas & NumPy | Data manipulation and numerical analysis |
+| Matplotlib & Seaborn | Exploratory data visualization |
+| Power BI | Interactive dashboards, KPIs, and business reporting |
+| Git & GitHub | Version control and project documentation |
 
 ---
 
 ## 📂 Dataset Description
 
-The dataset contains **1,500 instalment-level records across 300 unique loans**, with five instalment records per loan.
+The dataset contains 1,500 instalment-level records representing 300 unique loans.
 
-### Key Dataset Information
-
-| Attribute | Description |
+| Dataset Attribute | Details |
 |---|---|
-| Number of records | 1,500 |
-| Unique loans | 300 |
-| Record level | Individual loan instalment |
-| Data type | Synthetic financial dataset |
-| Reporting date | November 1, 2026 |
-| Primary analysis areas | Loan portfolio, repayments, delinquency, collections |
+| Total Records | 1,500 |
+| Unique Loans | 300 |
+| Unique Customers | 300 |
+| Records per Loan | 5 Instalments |
+| Data Type | Synthetic Financial Dataset |
+| Reporting Date | November 1, 2026 |
 
-### Important Columns
+### Important Dataset Columns
 
 | Column | Description |
 |---|---|
-| `loan_id` | Unique identifier for a loan |
+| `loan_id` | Unique loan identifier |
 | `customer_id` | Customer identifier |
 | `loan_type` | Type of loan |
 | `city` | Customer's city |
-| `employment_type` | Customer's employment category |
-| `monthly_income_inr` | Monthly income in INR |
+| `employment_type` | Customer employment category |
+| `monthly_income_inr` | Monthly customer income |
 | `credit_score` | Customer credit score |
-| `loan_amount_inr` | Original loan amount in INR |
+| `loan_amount_inr` | Original loan amount |
 | `annual_interest_rate_pct` | Annual interest rate |
-| `tenure_months` | Loan tenure in months |
-| `disbursement_date` | Date the loan was disbursed |
+| `tenure_months` | Loan repayment tenure |
+| `disbursement_date` | Loan disbursement date |
 | `installment_number` | Instalment sequence number |
-| `due_date` | Scheduled instalment due date |
+| `due_date` | Scheduled payment date |
 | `payment_date` | Recorded payment date |
-| `amount_due_inr` | Amount due for the instalment |
+| `amount_due_inr` | Instalment amount due |
 | `amount_paid_inr` | Amount recorded as paid |
 | `payment_status` | Instalment repayment status |
-| `partial_payment` | Check for Instalment is Partial or not |
 | `days_past_due` | Number of days past due |
-| `outstanding_principal_est_inr` | Estimated outstanding principal |
-| `payment_channel` | Payment channel |
-| `collections_team` | Assigned collections team |
-| `dpd_bucket` | Delinquency category based on DPD |
-| `loan_account_status` | Loan account status |
-
-### Payment Status Categories
-
-The dataset includes the following repayment status categories:
-
-- **On Time** — Payment recorded as on time.
-- **Late** — Payment recorded after its due date.
-- **Partial** — Payment amount is less than the amount due.
-- **Overdue** — Instalment is overdue.
-- **Upcoming** — Instalment is not yet due as of the reporting date.
+| `outstanding_principal_est_inr` | Estimated remaining principal |
+| `payment_channel` | Payment method |
+| `collections_team` | Assigned collection team |
+| `dpd_bucket` | Delinquency category |
+| `loan_account_status` | Overall loan account status |
 
 ---
 
 ## 📊 Power BI Dashboard
 
-The planned Power BI report is organized into three main pages.
+The dashboard is designed around three major analytical areas.
 
 ### 1. Loan Portfolio Overview
 
-This page provides an overview of the loan portfolio.
+Provides an overview of the lending portfolio and customer distribution.
 
-**Key KPIs**
+**Key KPIs:**
 - Total Unique Loans
 - Total Unique Customers
+- Total Loan Disbursed
 - Average Loan Amount
-- Total Loan Amount
 - Estimated Outstanding Principal
 
-**Visualizations**
-- Loan distribution by product type
-- Loan distribution by city
-- Customer distribution by employment type
-- Average loan amount by product
-- Loan amount distribution
-- Credit score distribution
-- Monthly loan disbursement trends
+**Visualizations:**
+- Loan Distribution by Loan Type
+- Loan Distribution by City
+- Customer Distribution by Employment Type
+- Average Loan Amount by Loan Product
+- Credit Score Distribution
+- Monthly Loan Disbursement Trends
 
-**Business Questions**
-- Which loan products account for the most loans?
-- Which cities have the highest number of loans?
+**Business Questions:**
+- Which loan products account for the highest number of loans?
+- Which cities have the highest loan distribution?
 - How does loan distribution vary by employment type?
-- How are loan amounts distributed across the portfolio?
+- How much principal is still outstanding in the portfolio?
 
 ### 2. Repayment & Delinquency Analysis
 
-This page focuses on instalment repayment behavior and overdue payments.
+Focuses on instalment repayment behaviour and overdue payments.
 
-**Key KPIs**
-- Instalments Due
+**Key KPIs:**
+- Total Instalments Due
 - On-Time Payment Rate
 - Overdue Instalments
-- Overdue Rate
-- Recorded Collection Rate
+- Overdue Payment Rate
+- Total Recorded Collections
+- Collection Efficiency
 
-**Visualizations**
-- Instalments by payment status
-- Instalments by DPD bucket
-- Amount due versus amount recorded as paid
-- Overdue rate by loan product
-- Overdue rate by city
-- Overdue rate by employment type
-- Monthly repayment trends
+**Visualizations:**
+- Instalments by Payment Status
+- Instalments by DPD Bucket
+- Amount Due vs Amount Paid
+- Overdue Rate by Loan Type
+- Overdue Rate by City
+- Overdue Rate by Employment Type
+- Monthly Repayment Trends
 
-**Business Questions**
-- What proportion of due instalments are overdue?
+**Business Questions:**
+- What percentage of instalments are paid on time?
 - Which loan products have higher overdue rates?
-- How does delinquency vary across cities?
+- How does delinquency vary across different cities?
 - What is the difference between scheduled dues and recorded collections?
-- How does repayment behavior vary by employment type?
 
 ### 3. Collections Team Performance
 
-This page evaluates recorded collections and overdue workload.
+Evaluates collection activities and overdue workload across different teams.
 
-**Key KPIs**
+**Key KPIs:**
 - Total Recorded Collections
 - Overdue Instalments
 - Average Days Past Due
 - Loans with Overdue Instalments
 - Collection Rate
 
-**Visualizations**
-- Recorded collections by collections team
-- Overdue instalments by team
-- Collection rate by team
-- Average DPD by team
-- Recorded collections by payment channel
-- Detailed table of overdue instalments
+**Visualizations:**
+- Recorded Collections by Collection Team
+- Overdue Instalments by Team
+- Collection Rate by Team
+- Average DPD by Team
+- Collections by Payment Channel
+- Detailed Overdue Instalment Table
 
-**Business Questions**
-- Which collections teams have the highest recorded collections?
-- Which teams manage the largest overdue workload?
-- How does average DPD vary across teams?
-- Which payment channels are associated with the highest recorded payment amounts?
-- Which overdue accounts may require follow-up?
-
-*These pages describe the planned dashboard structure. Replace or revise this section to match the visuals and KPIs actually implemented in your Power BI report.*
+**Business Questions:**
+- Which collection teams have the highest recorded collections?
+- Which teams handle the largest overdue workload?
+- How does average DPD vary across collection teams?
+- Which payment channels account for the highest recorded payment amounts?
 
 ---
 
 ## 🧮 SQL Analysis
 
-SQL can be used to answer business questions and generate metrics from the instalment-level dataset.
+SQL is used to analyze the loan and repayment dataset and answer business-related questions.
 
-Examples include:
+**Analysis Performed:**
 
-1. Count the total number of instalment records and unique loans.
-2. Analyze the distribution of loans by product type.
-3. Calculate average loan amount by product.
-4. Count instalments by payment status.
-5. Identify overdue instalments and their DPD buckets.
-6. Calculate overdue rates by city and loan product.
-7. Compare recorded collections across collections teams.
-8. Analyze payment channel usage.
-9. Identify records with missing payment dates.
-10. Compare the amount due with the amount recorded as paid.
-11. Analyze repayment trends by month.
-12. Compare repayment patterns across employment types.
+- Counting total instalments and unique loans.
+- Analyzing loan distribution by product type.
+- Calculating average loan amounts.
+- Analyzing payment status distribution.
+- Identifying overdue instalments.
+- Analyzing DPD buckets.
+- Calculating overdue rates by city and loan type.
+- Comparing collections across teams.
+- Analyzing payment channel usage.
+- Identifying missing payment dates.
+- Comparing amounts due and amounts paid.
 
-### Example SQL Query
-
-**Question:** How many instalment records belong to each payment status?
+**Example SQL Query: Payment Status Distribution**
 
 ```sql
 SELECT
@@ -216,119 +206,156 @@ GROUP BY payment_status
 ORDER BY total_installments DESC;
 ```
 
-**Question:** How many unique loans have at least one instalment with positive days past due?
+**Example SQL Query: Loans with Overdue Instalments**
 
 ```sql
 SELECT
-    COUNT(DISTINCT loan_id) AS loans_with_overdue_installments
+    COUNT(DISTINCT loan_id)
+    AS loans_with_overdue_installments
 FROM loan_payments
 WHERE days_past_due > 0;
 ```
 
-These queries demonstrate grouping, aggregation, filtering, and distinct counting for financial data analysis.
-
 ---
 
-## 🐍 Python Exploratory Data Analysis
+## 🐍 Python – Exploratory Data Analysis
 
-Python can be used to perform exploratory data analysis (EDA) and validate the dataset before building visualizations.
+Python is used for exploring the dataset, checking data quality, and identifying patterns before dashboard development.
 
-### Analysis Areas
+**Analysis Areas:**
 
-- Dataset structure and data types
-- Missing values and duplicate records
-- Unique loan and customer counts
-- Distribution of loan products
-- Payment status distribution
-- DPD and delinquency analysis
-- Loan amount and income distributions
-- Credit score analysis
-- Collections team performance
-- Payment channel analysis
-- Date-based trends
-- Comparison of amounts due and recorded payments
+- Dataset structure and data types.
+- Missing value identification.
+- Duplicate record checks.
+- Unique loan and customer counts.
+- Loan amount distribution.
+- Customer income analysis.
+- Credit score distribution.
+- Payment status analysis.
+- DPD and delinquency patterns.
+- Collections team performance.
+- Payment channel analysis.
+- Exploratory data visualizations.
 
-### Example Python Code
+**Libraries Used:**
 
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
-
-# Load the dataset
-df = pd.read_csv("Loan_Portfolio_Collections_Synthetic_1500_Rows.csv")
-
-# Inspect the dataset
-print("Dataset shape:", df.shape)
-print(df.head())
-print(df.info())
-
-# Check missing values
-print("\nMissing values:")
-print(df.isnull().sum())
-
-# Count unique loans and customers
-print("\nUnique loans:", df["loan_id"].nunique())
-print("Unique customers:", df["customer_id"].nunique())
-
-# Analyze payment status
-payment_counts = df["payment_status"].value_counts()
-print("\nPayment status distribution:")
-print(payment_counts)
-
-# Visualize payment status
-payment_counts.plot(kind="bar")
-plt.title("Instalments by Payment Status")
-plt.xlabel("Payment Status")
-plt.ylabel("Number of Instalment Records")
-plt.xticks(rotation=45)
-plt.tight_layout()
-plt.show()
-```
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
 
 ---
 
 ## 📈 Key Business Metrics
 
-The following metrics can be calculated for the dashboard.
-
-| Metric | Description |
+| KPI | Business Meaning |
 |---|---|
-| Total Unique Loans | Count of distinct loan IDs |
-| Total Unique Customers | Count of distinct customer IDs |
-| Average Loan Amount | Average original loan amount at the loan level |
-| Total Recorded Collections | Sum of recorded instalment payments |
+| Total Loans | Number of unique loans |
+| Total Customers | Number of unique customers |
+| Total Disbursed Amount | Original loan amount across unique loans |
+| Outstanding Principal | Estimated principal remaining across unique loans |
+| Total Amount Collected | Total recorded instalment payments |
 | On-Time Payment Rate | On-time instalments divided by eligible due instalments |
 | Overdue Rate | Overdue instalments divided by eligible due instalments |
-| Average DPD | Average days past due for the selected population |
-| Loans with Overdue Instalments | Distinct loans with one or more overdue instalments |
-| Collection Rate | Recorded collections divided by the corresponding amount due, using a clearly defined reporting population |
-| Estimated Outstanding Principal | Estimated principal balance, aggregated once per loan |
+| Average DPD | Average days past due |
+| Loans with Overdue Instalments | Unique loans having one or more overdue instalments |
+| Collection Efficiency | Recorded amount collected compared with the corresponding amount due |
 
-**Metric definitions matter.** Upcoming instalments should not be included in the overdue-rate denominator. Collection-rate calculations should use a consistent reporting period and a clearly defined due amount. On-time payment status should not be inferred from DPD alone.
+**Important Data Consideration:** Since each loan appears across five instalment records, loan-level values such as original loan amount and outstanding principal must be aggregated carefully to avoid double counting.
+
+---
+
+## 📁 Project Structure
+
+```text
+Loan-Portfolio-Collections-Analytics-Dashboard/
+│
+├── Analysis with SQL/
+│   └── SQL analysis files
+│
+├── Dashboard with Power BI/
+│   └── Power BI dashboard files
+│
+├── Dataset Cleaning, Validation, EDA with Excel and Python/
+│   └── Excel and Python analysis files
+│
+├── Raw data/
+│   └── Original dataset
+│
+└── README.md
+```
+
+---
+
+## 🧠 My Contribution & Use of AI
+
+This is an individual learning and portfolio project.
+
+- Identified the project idea and business problem independently.
+- Defined the overall project concept and analytical objectives.
+- Worked on data inspection, cleaning, and validation using Excel.
+- Performed data analysis and exploratory analysis using Python.
+- Practiced SQL queries to extract business insights.
+- Worked on identifying relevant financial and repayment KPIs.
+- Used AI assistance as a supporting resource for KPI selection, chart recommendations, and dashboard layout/design guidance.
+- Worked on developing the analytical workflow and Power BI dashboard.
+
+**Transparency Note:** AI was used for guidance and brainstorming, not as a replacement for my own project idea, understanding, or hands-on learning.
 
 ---
 
 ## 🎓 Skills Demonstrated
 
-- Data Cleaning and Validation
+- Data Cleaning & Data Validation
 - Exploratory Data Analysis (EDA)
-- SQL Queries and Aggregations
-- Python and Pandas
+- SQL & MySQL
 - Microsoft Excel
-- Power BI Dashboard Development
-- KPI Design and Business Metrics
-- Financial and Repayment Data Analysis
+- Python & Pandas
+- Power BI
+- KPI Development
+- Financial Data Analysis
 - Data Visualization
-- Business Problem Solving
+- Business Analytics
+- Problem Solving
 - Analytical Thinking
-- GitHub Documentation
 
 ---
 
-## 👨‍💻 About the Project
+## 🚀 Learning Outcomes
 
-This project was developed as part of my learning journey in **Data Analytics and Business Analytics**, with a focus on using data to understand repayment behavior, monitor portfolio performance, and communicate insights through dashboards.
+Through this project, I am developing practical experience in:
 
-It demonstrates a practical analytics workflow, from understanding raw data to preparing business metrics and designing interactive visual reports.
+- Working with structured financial datasets.
+- Understanding loan portfolio and repayment metrics.
+- Translating business problems into analytical questions.
+- Using SQL and Python for data analysis.
+- Designing meaningful KPIs and interactive dashboards.
+- Communicating business insights through data visualization.
 
 ---
+
+## 🔮 Future Improvements
+
+- Add more advanced credit risk analysis.
+- Develop customer-level repayment segmentation.
+- Introduce more detailed monthly collection trends.
+- Improve dashboard interactivity and drill-through analysis.
+- Explore predictive analytics for identifying potential loan defaults.
+
+---
+
+## 👨‍💻 Author
+
+**Shivam Arya**
+
+B.Tech Student | Aspiring Data Analyst | Business Analytics Enthusiast
+
+**GitHub:** [shivamarya-67531](https://github.com/shivamarya-67531)
+
+**Project Repository:** [Loan Portfolio & Collections Analytics Dashboard](https://github.com/shivamarya-67531/Loan-Portfolio-Collections-Analytics-Dashboard)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and share your feedback.
+
+**Thank you for visiting!**
