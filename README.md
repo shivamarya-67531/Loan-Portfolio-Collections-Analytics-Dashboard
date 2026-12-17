@@ -94,86 +94,44 @@ The dataset contains 1,500 instalment-level records representing 300 unique loan
 
 ---
 
-## 📊 Power BI Dashboard
+## 📊 Power BI Dashboards
 
-The dashboard is designed around three major analytical areas.
+Developed two interactive Power BI dashboards to analyze loan portfolio performance, repayment behavior, delinquency trends, and collections efficiency.
 
 ### 1. Loan Portfolio Overview
 
-Provides an overview of the lending portfolio and customer distribution.
+Provides a comprehensive overview of the loan portfolio, helping understand loan distribution, customer profiles, and outstanding balances.
 
-**Key KPIs:**
+**Key Metrics & Analysis:**
 - Total Unique Loans
 - Total Unique Customers
-- Total Loan Disbursed
+- Total Loan Amount
 - Average Loan Amount
 - Estimated Outstanding Principal
+- Loan distribution by loan type
+- Loan distribution by city and employment type
+- Monthly loan disbursement trends
 
-**Visualizations:**
-- Loan Distribution by Loan Type
-- Loan Distribution by City
-- Customer Distribution by Employment Type
-- Average Loan Amount by Loan Product
-- Credit Score Distribution
-- Monthly Loan Disbursement Trends
+![Loan Portfolio Overview](Screenshots/loan_portfolio_overview.png)
 
-**Business Questions:**
-- Which loan products account for the highest number of loans?
-- Which cities have the highest loan distribution?
-- How does loan distribution vary by employment type?
-- How much principal is still outstanding in the portfolio?
+### 2. Loan Repayment & Collection Analysis
 
-### 2. Repayment & Delinquency Analysis
+Focuses on repayment performance, overdue instalments, delinquency patterns, and collections efficiency to understand loan repayment behavior.
 
-Focuses on instalment repayment behaviour and overdue payments.
-
-**Key KPIs:**
+**Key Metrics & Analysis:**
 - Total Instalments Due
 - On-Time Payment Rate
 - Overdue Instalments
-- Overdue Payment Rate
-- Total Recorded Collections
-- Collection Efficiency
+- Overdue Rate
+- Total Amount Due vs. Amount Paid
+- Recorded Collection Rate
+- Days Past Due (DPD) analysis
+- Payment status distribution
+- Monthly repayment trends
+- Collections performance by team
+- Payment channel analysis
 
-**Visualizations:**
-- Instalments by Payment Status
-- Instalments by DPD Bucket
-- Amount Due vs Amount Paid
-- Overdue Rate by Loan Type
-- Overdue Rate by City
-- Overdue Rate by Employment Type
-- Monthly Repayment Trends
-
-**Business Questions:**
-- What percentage of instalments are paid on time?
-- Which loan products have higher overdue rates?
-- How does delinquency vary across different cities?
-- What is the difference between scheduled dues and recorded collections?
-
-### 3. Collections Team Performance
-
-Evaluates collection activities and overdue workload across different teams.
-
-**Key KPIs:**
-- Total Recorded Collections
-- Overdue Instalments
-- Average Days Past Due
-- Loans with Overdue Instalments
-- Collection Rate
-
-**Visualizations:**
-- Recorded Collections by Collection Team
-- Overdue Instalments by Team
-- Collection Rate by Team
-- Average DPD by Team
-- Collections by Payment Channel
-- Detailed Overdue Instalment Table
-
-**Business Questions:**
-- Which collection teams have the highest recorded collections?
-- Which teams handle the largest overdue workload?
-- How does average DPD vary across collection teams?
-- Which payment channels account for the highest recorded payment amounts?
+![Loan Repayment and Collection Analysis](Screenshots/loan_repayment_collection_analysis.png)
 
 ---
 
@@ -262,28 +220,6 @@ Python is used for exploring the dataset, checking data quality, and identifying
 | Collection Efficiency | Recorded amount collected compared with the corresponding amount due |
 
 **Important Data Consideration:** Since each loan appears across five instalment records, loan-level values such as original loan amount and outstanding principal must be aggregated carefully to avoid double counting.
-
----
-
-## 📁 Project Structure
-
-```text
-Loan-Portfolio-Collections-Analytics-Dashboard/
-│
-├── Analysis with SQL/
-│   └── SQL analysis files
-│
-├── Dashboard with Power BI/
-│   └── Power BI dashboard files
-│
-├── Dataset Cleaning, Validation, EDA with Excel and Python/
-│   └── Excel and Python analysis files
-│
-├── Raw data/
-│   └── Original dataset
-│
-└── README.md
-```
 
 ---
 
